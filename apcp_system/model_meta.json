@@ -1,0 +1,89 @@
+{
+  "model_name": "A-PCP Production Model",
+  "onnx_file": "apcp_model.onnx",
+  "target_column": "recommended_protocol_class",
+  "classes": {
+    "0": "PCP",
+    "1": "Guarded PCP",
+    "2": "RCP"
+  },
+  "features": [
+    "receiver_capacity",
+    "receiver_context_utilization",
+    "free_contexts",
+    "receiver_state_busy",
+    "telemetry_reported_utilization",
+    "predicted_effective_utilization",
+    "fan_in",
+    "active_senders",
+    "message_size_bytes",
+    "rtt_ns",
+    "link_utilization",
+    "queue_occupancy_ratio",
+    "outstanding_descriptors",
+    "sender_injection_rate_mpps",
+    "burstiness_index",
+    "credit_availability_ratio",
+    "path_congestion_level",
+    "recent_nack_rate",
+    "recent_pcp_success_rate",
+    "recent_avg_completion_ns",
+    "telemetry_age_ns"
+  ],
+  "evaluation_metrics": {
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "f1_weighted": 1.0,
+    "false_safe_count": 0,
+    "false_safe_rate": 0.0,
+    "completion_p50_ns": 1908.0,
+    "completion_p95_ns": 1908.0,
+    "completion_p99_ns": 1908.0,
+    "confusion_matrix": [
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        100,
+        0
+      ],
+      [
+        0,
+        0,
+        700
+      ]
+    ],
+    "inference_latency_ns": {
+      "median_ns": 56300.0,
+      "mean_ns": 249482.2,
+      "p99_ns": 6752649.999999996
+    }
+  },
+  "feature_importances": {
+    "receiver_capacity": 0.0,
+    "receiver_context_utilization": 0.18027326464653015,
+    "free_contexts": 0.1402263045310974,
+    "receiver_state_busy": 0.0,
+    "telemetry_reported_utilization": 0.09583060443401337,
+    "predicted_effective_utilization": 0.14031703770160675,
+    "fan_in": 0.19196267426013947,
+    "active_senders": 0.0006593400030396879,
+    "message_size_bytes": 0.0,
+    "rtt_ns": 0.0,
+    "link_utilization": 3.074212509091012e-05,
+    "queue_occupancy_ratio": 0.10178565979003906,
+    "outstanding_descriptors": 0.0,
+    "sender_injection_rate_mpps": 0.0,
+    "burstiness_index": 0.0,
+    "credit_availability_ratio": 0.04778158292174339,
+    "path_congestion_level": 0.0,
+    "recent_nack_rate": 0.0,
+    "recent_pcp_success_rate": 0.0,
+    "recent_avg_completion_ns": 0.0,
+    "telemetry_age_ns": 0.10113280266523361
+  },
+  "timestamp": "2026-10-12 10:46:50"
+}

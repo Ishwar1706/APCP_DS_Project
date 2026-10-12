@@ -1,0 +1,81 @@
+services:
+  apcp-service:
+    build:
+      context: .
+      target: backend
+    container_name: apcp-service
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - APCP_ENVIRONMENT=production
+      - APCP_SHADOW_MODE=true
+      - APCP_API_KEY_ENABLED=false
+      - APCP_PROMETHEUS_ENABLED=true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 4
+      start_period: 3s
+    restart: unless-stopped
+    networks:
+      - apcp-net
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: apcp-prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.console.libraries=/usr/share/prometheus/console_libraries"
+      - "--web.console.templates=/usr/share/prometheus/consoles"
+    depends_on:
+      apcp-service:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - apcp-net
+
+  grafana:
+    image: grafana/grafana:10.4.0
+    container_name: apcp-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - apcp-net
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    container_name: apcp-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - BACKEND_URL=http://apcp-service:8000
+    depends_on:
+      apcp-service:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - apcp-net
+
+networks:
+  apcp-net:
+    driver: bridge
