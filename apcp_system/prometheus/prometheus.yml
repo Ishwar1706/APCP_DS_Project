@@ -6,4 +6,4 @@ scrape_configs:
   - job_name: "apcp-service"
     metrics_path: "/metrics"
     static_configs:
-      - targets: ["apcp-service:8000"]
+      - targets: ["host.docker.internal:8000"]

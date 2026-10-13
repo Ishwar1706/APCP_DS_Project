@@ -34,7 +34,7 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
 HEALTHCHECK --interval=10s --timeout=5s --retries=3 \
-    CMD curl -f http://localhost:8000/health || exit 1
+    CMD curl -f http://localhost:8000/readyz || exit 1
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
@@ -44,7 +44,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 FROM base AS frontend
 
 ENV PYTHONUNBUFFERED=1
-ENV BACKEND_URL=http://backend:8000
+ENV BACKEND_URL=http://apcp-service:8000
 EXPOSE 8501
 
 HEALTHCHECK --interval=10s --timeout=5s --retries=3 \
