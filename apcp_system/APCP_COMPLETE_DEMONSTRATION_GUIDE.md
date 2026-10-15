@@ -335,3 +335,14 @@ docker compose down
 This stops and removes the Compose containers and network. It does not delete project files or built images. Do not add `-v`; it is not needed for normal shutdown.
 
 **Expected:** `docker compose ps -a` shows no running project containers.
+
+
+
+
+
+
+
+
+Results:
+pip install pandas numpy onnxruntime scikit-learn
+python reproduce_results.py
