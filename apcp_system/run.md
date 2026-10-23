@@ -42,3 +42,9 @@ docker compose down
 ```
 
 This does not delete project files or built images. Do not add `-v` unless you intentionally want to remove Compose-managed volumes.
+
+
+#NEW CMD
+docker buildx create --name apcp-fresh --driver docker-container --use --bootstrap
+docker compose build --builder apcp-fresh
+docker compose up -d

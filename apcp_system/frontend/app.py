@@ -26,39 +26,60 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    :root {
+        color-scheme: light;
+    }
+    .stApp,
+    [data-testid="stAppViewContainer"],
     .main {
-        background-color: #0b0f19;
+        background-color: #ffffff;
+        color: #1f2937;
+    }
+    [data-testid="stHeader"] {
+        background-color: #ffffff;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #f3f6fb;
+    }
+    [data-testid="stSidebar"] * {
+        color: #1f2937;
+    }
+    [data-testid="stMetric"] {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
     }
     .metric-card {
-        background: linear-gradient(135deg, #131b2e 0%, #1f293d 100%);
-        border: 1px solid #2d3748;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid #dbe3ee;
         border-radius: 8px;
         padding: 16px 20px;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
     .shadow-banner {
-        background: linear-gradient(90deg, #1e3a8a 0%, #065f46 100%);
-        border: 1px solid #3b82f6;
+        background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%);
+        border: 1px solid #bfdbfe;
         border-radius: 8px;
         padding: 12px 18px;
-        color: #f8fafc;
+        color: #1e3a5f;
         font-size: 14px;
         font-weight: 600;
         margin-bottom: 20px;
     }
     .sim-banner {
-        background: linear-gradient(90deg, #374151 0%, #1f2937 100%);
-        border: 1px solid #4b5563;
+        background: linear-gradient(90deg, #f1f5f9 0%, #f8fafc 100%);
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
         padding: 12px 18px;
-        color: #9ca3af;
+        color: #334155;
         font-size: 14px;
         font-weight: 600;
         margin-bottom: 20px;
     }
     .status-badge-pcp {
-        background-color: #10b981;
-        color: #ffffff;
+        background-color: #dcfce7;
+        color: #166534;
         padding: 6px 14px;
         border-radius: 20px;
         font-weight: 700;
@@ -66,8 +87,8 @@ st.markdown(
         display: inline-block;
     }
     .status-badge-guarded {
-        background-color: #f59e0b;
-        color: #ffffff;
+        background-color: #fef3c7;
+        color: #92400e;
         padding: 6px 14px;
         border-radius: 20px;
         font-weight: 700;
@@ -75,8 +96,8 @@ st.markdown(
         display: inline-block;
     }
     .status-badge-rcp {
-        background-color: #ef4444;
-        color: #ffffff;
+        background-color: #fee2e2;
+        color: #991b1b;
         padding: 6px 14px;
         border-radius: 20px;
         font-weight: 700;
@@ -84,8 +105,8 @@ st.markdown(
         display: inline-block;
     }
     .badge-guardrail {
-        background-color: #7c3aed;
-        color: #ffffff;
+        background-color: #ede9fe;
+        color: #5b21b6;
         padding: 4px 10px;
         border-radius: 12px;
         font-size: 12px;
@@ -288,11 +309,11 @@ if is_shadow_view:
             st.markdown(
                 f"""
                 <div class="metric-card">
-                    <span style="font-size: 12px; color: #9ca3af; text-transform: uppercase;">Model Recommendation</span>
+                    <span style="font-size: 12px; color: #64748b; text-transform: uppercase;">Model Recommendation</span>
                     <div style="margin-top: 6px;"><span class="{raw_badge}">{latest_event['raw_model_recommendation']}</span></div>
-                    <div style="margin-top: 14px; font-size: 12px; color: #9ca3af; text-transform: uppercase;">Effective Safe Protocol</div>
+                    <div style="margin-top: 14px; font-size: 12px; color: #64748b; text-transform: uppercase;">Effective Safe Protocol</div>
                     <div style="margin-top: 6px;"><span class="{eff_badge}">{latest_event['effective_protocol']}</span></div>
-                    <div style="margin-top: 10px; font-size: 12px; color: #cbd5e1;">Confidence: <b>{latest_event['raw_confidence']*100:.1f}%</b></div>
+                    <div style="margin-top: 10px; font-size: 12px; color: #475569;">Confidence: <b>{latest_event['raw_confidence']*100:.1f}%</b></div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -302,11 +323,11 @@ if is_shadow_view:
             st.markdown(
                 f"""
                 <div class="metric-card">
-                    <span style="font-size: 12px; color: #9ca3af; text-transform: uppercase;">Safety Guardrail Status</span>
+                    <span style="font-size: 12px; color: #64748b; text-transform: uppercase;">Safety Guardrail Status</span>
                     <div style="margin-top: 8px;">
                         {"<span class='badge-guardrail'>GUARDRAIL TRIPPED: " + str(latest_event['guardrail_reason']) + "</span>" if latest_event['guardrail_tripped'] else "<span style='color: #10b981; font-weight: 700;'>✓ No Guardrails Tripped (Safe)</span>"}
                     </div>
-                    <div style="margin-top: 12px; font-size: 13px; color: #e2e8f0;">
+                    <div style="margin-top: 12px; font-size: 13px; color: #334155;">
                         Telemetry Age: <b>{latest_event['telemetry_age_ns']:.1f} ns</b> (SLA Limit: 2000.0 ns)<br>
                         Source Device: <code>{latest_event['device_source']}</code><br>
                         False Safe Violation: <b>{'⚠️ YES (PCP given under NACK)' if latest_event['is_false_safe'] else 'None'}</b>
@@ -333,6 +354,7 @@ if is_shadow_view:
             fig_p.update_layout(
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=140,
+                template="plotly_white",
                 xaxis=dict(range=[0, 1], visible=False),
                 yaxis=dict(autorange="reversed"),
                 plot_bgcolor="rgba(0,0,0,0)",
@@ -461,7 +483,8 @@ else:
                     "Latency (ns)": [react["completion_latency_ns"], rcp["completion_latency_ns"], apcp["completion_latency_ns"]],
                 })
                 fig_l = px.bar(lat_df, x="Protocol", y="Latency (ns)", color="Protocol", text="Latency (ns)",
-                               color_discrete_map={"Reactive PCP": "#64748b", "Preemptive RCP": "#3b82f6", "Predictive A-PCP": "#10b981"})
+                               color_discrete_map={"Reactive PCP": "#64748b", "Preemptive RCP": "#3b82f6", "Predictive A-PCP": "#10b981"},
+                               template="plotly_white")
                 fig_l.update_traces(texttemplate="%{text:.0f} ns", textposition="outside")
                 st.plotly_chart(fig_l, use_container_width=True)
 
@@ -471,7 +494,8 @@ else:
                     "Discarded Bytes": [react["discarded_bytes"], rcp["discarded_bytes"], apcp["discarded_bytes"]],
                 })
                 fig_d = px.bar(disc_df, x="Protocol", y="Discarded Bytes", color="Protocol", text="Discarded Bytes",
-                               color_discrete_map={"Reactive PCP": "#ef4444", "Preemptive RCP": "#3b82f6", "Predictive A-PCP": "#10b981"})
+                               color_discrete_map={"Reactive PCP": "#ef4444", "Preemptive RCP": "#3b82f6", "Predictive A-PCP": "#10b981"},
+                               template="plotly_white")
                 fig_d.update_traces(texttemplate="%{text} B", textposition="outside")
                 st.plotly_chart(fig_d, use_container_width=True)
 
